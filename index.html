@@ -187,32 +187,29 @@ details.card summary{cursor:pointer;font-weight:700;list-style:none;display:flex
  <h1 class="rv" style="animation-delay:.6s" id="wname">كاردكتور</h1>
  <p class="rv" style="animation-delay:.9s" id="wspec">طبيب سيارتك الذكي .. يتابع دهنها وصيانتها عنك</p>
  <img id="wimg" class="wcar" alt="">
- <button class="btn rv" style="animation-delay:1.3s;margin-top:18px" data-nav="next">ابدأ الرحلة ←</button>
+ <button class="btn rv" style="animation-delay:1.3s;margin-top:18px" data-go="1">ابدأ الرحلة ←</button>
 </div>
 <div class="ws" data-s="1"><h2>أهلاً بك 👋</h2><p>خلّينا نتعرف عليك، شنو نناديك؟</p>
  <input id="wn" maxlength="30" placeholder="اكتب اسمك"><div class="err" id="we1"></div>
- <div class="row2"><button class="btn" data-nav="next">التالي ←</button></div></div>
-<div class="ws" data-s="2"><h2>سجّل دخولك 🔐</h2><p>بتسجيل الدخول بجوجل بياناتك تنحفظ وترجعلك على أي جهاز، وتكدر تسجّل محلك</p>
- <div id="wauth"></div><div class="err" id="we2"></div>
- <div class="row2"><button class="x" data-nav="back">→ رجوع</button><button class="btn" id="nx2" data-nav="next">أكمل بدون تسجيل ←</button></div></div>
-<div class="ws" data-s="3"><h2>شغلك 🤝</h2><p>اختر شنو يهمك، ونوديك له مباشرة</p>
- <div class="og" id="ogz"></div>
- <div class="hint">كلها متوفرة بعدين من داخل التطبيق</div>
- <div class="row2"><button class="x" data-nav="back">→ رجوع</button><button class="btn" id="nx3" data-nav="next">التالي ←</button></div></div>
-<div class="ws" data-s="4"><h2>سيارتك</h2><p>اختر نوعها حتى نضبط الصيانة عليها</p>
+ <div class="row2"><button class="btn" data-go="2">التالي ←</button></div></div>
+<div class="ws" data-s="2"><h2>سيارتك</h2><p>اختر نوعها حتى نضبط الصيانة عليها</p>
  <img id="wprev" class="wcar" alt="" style="max-width:280px">
  <div id="wbw" hidden><label>السيارة</label><div class="og" id="ogb"></div></div>
  <label>نوع السيارة</label><div class="og" id="ogm"></div>
  <label>نوع الوقود</label><div class="og" id="ogf"></div>
- <div class="row2"><button class="x" data-nav="back">→ رجوع</button><button class="btn" data-nav="next">التالي ←</button></div></div>
-<div class="ws" data-s="5"><h2>عدّاد سيارتك</h2><p>منها نحسب لك مواعيد الدهن والصيانة بدقة</p>
+ <div class="row2"><button class="x" data-go="1">→ رجوع</button><button class="btn" data-go="3">التالي ←</button></div></div>
+<div class="ws" data-s="3"><h2>عدّاد سيارتك</h2><p>منها نحسب لك مواعيد الدهن والصيانة بدقة</p>
  <label>العداد الحالي (كم)</label><input id="wc" type="number" inputmode="numeric" placeholder="مثال: 52000">
  <label>العداد عند آخر تبديل دهن (كم)</label><input id="wl" type="number" inputmode="numeric" placeholder="مثال: 47500">
  <label>تاريخ آخر تبديل دهن (اختياري)</label><input id="wd" type="date">
  <div class="hint">كل شي ينحفظ تلقائياً وأنت تكتب</div><div class="err" id="we3"></div>
- <div class="row2"><button class="x" data-nav="back">→ رجوع</button><button class="btn" data-nav="next">ادخل للبرنامج ←</button></div>
+ <div class="row2"><button class="x" data-go="2">→ رجوع</button><button class="btn" id="wnx3">التالي ←</button></div>
  <button class="x" id="wskip" style="margin-top:10px;width:100%">تخطّي الآن وأدخل للبرنامج</button></div>
-<div class="dots" id="wdots"></div>
+<div class="ws" data-s="4"><h2>شغلك 🤝</h2><p>عندك ورشة أو محل؟ سجّله بالتطبيق ويشوفه كل السواق</p>
+ <div class="og" id="ogz"></div>
+ <div class="hint">تكدر تختار "ما عندي" وتضيفه بعدين من حسابك</div>
+ <div class="row2"><button class="x" data-go="3">→ رجوع</button><button class="btn" id="wgo">ادخل للبرنامج ←</button></div></div>
+<div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div></div>
 
 <div class="sheet" id="sheet"><div class="in"><h2 id="sTitle"></h2><div id="sBody"></div><button class="x" id="close">إغلاق</button></div></div>
@@ -348,10 +345,9 @@ try{var sv=JSON.parse(localStorage.getItem('cc')||'null');if(sv)for(var k in sv)
 function save(){try{localStorage.setItem('cc',JSON.stringify(S))}catch(e){}}
 var I=CONFIG.intervals,cf=S.cfg||{};
 var OIL=(+cf.o||I.oil),SVC=(+cf.s||I.service),PERDAY=(+cf.p||I.perDay),WARN=cf.w!=null?cf.w:I.warnBefore;
-var SEDAN=$('himg').src,W={b:'',m:'',f:'',z:''},ST=0,SKIP=false,EDIT=false;
-var BIZ=[{n:'ما عندي',i:'🙋',k:''},{n:'ورشة / مركز صيانة',i:'🔧',k:'shop'},{n:'محل قطع غيار',i:'⚙️',k:'part'},{n:'محل كماليات',i:'✨',k:'acc'},{n:'أبيع سيارة',i:'🏷️',k:'sell'},{n:'أشتري سيارة',i:'🔎',k:'buy'}];
-function bizK(z){for(var i=0;i<BIZ.length;i++)if(BIZ[i].n==z)return BIZ[i].k;return ''}
-function bizLbl(z){var k=bizK(z);return k=='sell'?'ادخل واعرض سيارتك ←':k=='buy'?'ادخل وشوف السوق ←':k?'ادخل وسجّل محلك ←':'التالي ←'}
+var SEDAN=$('himg').src,W={b:'',m:'',f:'',z:''},ST=0,SKIP=false;
+var BIZ=[{n:'ما عندي',i:'🙋'},{n:'ورشة / مركز صيانة',i:'🔧'},{n:'محل قطع غيار',i:'⚙️'},{n:'محل كماليات',i:'✨'}];
+function bizK(z){return z=='محل كماليات'?'acc':(z=='محل قطع غيار'?'part':'shop')}
 function cars(){var L=CONFIG.cars;return (L&&L.length)?L:[{n:'سيارتي',types:[{n:'عادي',i:'🚗'}],fuels:[{n:'بنزين',i:'⛽'}]}]}
 function carOf(b){var L=cars();for(var i=0;i<L.length;i++)if(L[i].n==b)return L[i];return L[0]}
 function typesOf(c){return (c.types&&c.types.length)?c.types:[{n:'عادي',i:'🚗'}]}
@@ -375,12 +371,11 @@ function notes(){if(!hasKm())return [['📍','اكتب عداد سيارتك ح�
  return a}
 
 /* ---------- الرئيسية ---------- */
-function carName(){if(!S.model)return 'ما ضفت سيارتك بعد';var c=carOf(S.brand);return c.n+' '+S.model+(S.fuel?' - '+S.fuel:'')}
+function carName(){var c=carOf(S.brand);return c.n+' '+(S.model||'')+(S.fuel?' - '+S.fuel:'')}
 function tuneCar(){var c=carOf(S.brand),ci=c.intervals||{},cf2=S.cfg||{};
  OIL=(+cf2.o||+ci.oil||I.oil);SVC=(+cf2.s||+ci.service||I.service);
  PERDAY=(+cf2.p||+ci.perDay||I.perDay);WARN=cf2.w!=null?cf2.w:(ci.warnBefore!=null?ci.warnBefore:I.warnBefore)}
-function carSrc(m,b){if(!m)return '';
- var c=carOf(b||S.brand),ty=typesOf(c),t=null;
+function carSrc(m,b){var c=carOf(b||S.brand),ty=typesOf(c),t=null;
  for(var i=0;i<ty.length;i++)if(ty[i].n==m)t=ty[i];
  if(t&&t.img)return t.img;
  return c===cars()[0]?(m=='كروس'?CARX:SEDAN):''}
@@ -531,9 +526,6 @@ $('sBody').addEventListener('click',function(e){var b=e.target.closest('button')
  else if(id=='ckb'){var v=parseInt(V('ck'),10),er=$('cke');if(isNaN(v)||v<S.cur){er.textContent='القراءة لازم تكون '+fmt(S.cur)+' أو أكثر';return}setCur(v,!hasKm());shut()}});
 /* ---------- الحسابات والإدارة والشركاء ---------- */
 var AUTH={u:null,admin:false,partner:false,ready:false,init:false},DIR=[];
-function gIn(errId){try{var p=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(p).catch(function(x){var c=x&&x.code;
- if(c=='auth/popup-blocked'||c=='auth/operation-not-supported-in-this-environment'){firebase.auth().signInWithRedirect(p);return}
- if(c!='auth/popup-closed-by-user'&&$(errId))$(errId).textContent='تعذّر الدخول: '+(c||'')})}catch(e){if($(errId))$(errId).textContent='تعذّر الدخول'}}
 function authOn(){var f=CONFIG.firebase||{};return !!(f.apiKey&&f.authDomain&&FB())}
 function tok(){return AUTH.u?AUTH.u.getIdToken():Promise.resolve('')}
 function api(method,path,body,auth){return(auth?tok():Promise.resolve('')).then(function(tk){var q=path.split('?'),u=FB()+q[0]+'.json'+(q[1]?'?'+q[1]:'');if(tk)u+=(u.indexOf('?')>-1?'&':'?')+'auth='+tk;
@@ -616,7 +608,7 @@ function adminSheet(){openS('لوحة الإدارة','<div class="empty">جار
 function adminErr(x){note('تعذّر: '+(x&&x.message||''))}
 $('sBody').addEventListener('click',function(e){var t=e.target,ds=t.dataset||{},id=t.id;
  if(id=='acct'||ds.acct)accountSheet();
- else if(id=='gin')gIn('ge');
+ else if(id=='gin'){var p=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(p).catch(function(x){var c=x&&x.code;if(c=='auth/popup-blocked'||c=='auth/operation-not-supported-in-this-environment')firebase.auth().signInWithRedirect(p);else if(c!='auth/popup-closed-by-user'&&$('ge'))$('ge').textContent='تعذّر الدخول: '+(c||'')})}
  else if(id=='gout'){firebase.auth().signOut();S.gl=0;save()}
  else if(id=='bk'){var d=JSON.parse(JSON.stringify(S));delete d.draft;api('PUT','/users/'+AUTH.u.uid,d,1).then(function(){$('ge').textContent='✅ انحفظت نسختك'}).catch(function(x){$('ge').textContent='تعذّر الحفظ: '+(x&&x.message||'')})}
  else if(id=='rt'){api('GET','/users/'+AUTH.u.uid,null,1).then(function(d){if(!d){$('ge').textContent='ما كو نسخة محفوظة';return}sure('تستبدل بياناتك الحالية بالنسخة المحفوظة؟',function(){try{localStorage.setItem('cc',JSON.stringify(d))}catch(x){}location.reload()})}).catch(function(x){$('ge').textContent='تعذّر: '+(x&&x.message||'')})}
@@ -736,44 +728,28 @@ function dlIcs(){var d=new Date();d.setDate(d.getDate()+1);var ds=d.getFullYear(
 /* ---------- شاشة الترحيب ---------- */
 function updatePrev(){var p=$('wprev'),s=carSrc(W.m,W.b);p.style.display=s?'block':'none';p.classList.toggle('cx',W.m=='كروس');if(s&&p.src!=s){p.src=s;p.style.animation='none';void p.offsetWidth;p.style.animation=''}}
 function sd(){S.draft={n:V('wn'),b:W.b,m:W.m,f:W.f,z:W.z,c:V('wc'),l:V('wl'),d:V('wd')};save()}
-function isNone(){return !W.z||W.z==BIZ[0].n}
-function seq(){if(EDIT)return [1,4,5];var a=[0,1];if(authOn())a.push(2);a.push(3);if(isNone())a.push(4,5);return a}
-function syncNav(){var s=seq(),last=s[s.length-1],i=s.indexOf(ST);
- var n3=$('nx3');if(n3)n3.textContent=(last==3?bizLbl(W.z):'التالي ←');
- var d=$('wdots');if(d)d.innerHTML=s.map(function(x,k){return '<i class="'+(k<=i?'on':'')+'"></i>'}).join('');
- var a=$('wauth');if(a)a.innerHTML=(AUTH.u?'<div class="card"><b>✅ مسجّل دخول</b><div class="sub">'+esc(AUTH.u.email||AUTH.u.displayName||'')+'</div></div>':'<button class="btn" id="wgin">🔐 تسجيل الدخول بجوجل</button><div class="hint" style="margin-top:8px">اختياري، بس ينصح بيه حتى ما تضيع بياناتك</div>');
- var n2=$('nx2');if(n2)n2.textContent=AUTH.u?'التالي ←':'أكمل بدون تسجيل ←'}
-function go(n){ST=n;document.querySelectorAll('#wel .ws').forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});$('wel').scrollTop=0;
- if(n==2&&authOn())authInit();syncNav()}
-function navNext(){var s=seq(),i=s.indexOf(ST);
- if(ST==1){if(!V('wn').trim()){$('we1').textContent='اكتب اسمك أول';return}$('we1').textContent=''}
- if(ST==5&&!SKIP&&!kmOk())return;
- if(i<0||i>=s.length-1){finishWel();return}
- go(s[i+1]);sd()}
-function navBack(){var s=seq(),i=s.indexOf(ST);if(i>0)go(s[i-1])}
+function go(n){ST=n;document.querySelectorAll('#wel .ws').forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});document.querySelectorAll('#wel .dots i').forEach(function(d,i){d.classList.toggle('on',i<=n)});$('wel').scrollTop=0}
 function wopt(g,L,v){return L.map(function(x){return '<button class="opt'+(x.n==v?' on':'')+'" data-g="'+g+'" data-v="'+esc(x.n)+'"><i>'+(x.i||'🚗')+'</i>'+esc(g=='m'?(carOf(W.b).n+' '+x.n):x.n)+'</button>'}).join('')}
 function buildOpts(){var L=cars(),c=carOf(W.b),ty=typesOf(c),fu=fuelsOf(c);
  if(!inL(ty,W.m))W.m=ty[0].n;if(!inL(fu,W.f))W.f=fu[0].n;
  $('wbw').hidden=L.length<2;if(L.length>1)$('ogb').innerHTML=wopt('b',L,W.b);
- $('ogm').innerHTML=wopt('m',ty,W.m);$('ogf').innerHTML=wopt('f',fu,W.f);$('ogz').innerHTML=wopt('z',BIZ,W.z||BIZ[0].n);updatePrev();syncNav()}
+ $('ogm').innerHTML=wopt('m',ty,W.m);$('ogf').innerHTML=wopt('f',fu,W.f);$('ogz').innerHTML=wopt('z',BIZ,W.z||BIZ[0].n);updatePrev()}
 function showWel(){var ed=!!S.name,D=ed?{n:S.name,b:S.brand,m:S.model,f:S.fuel,c:S.cur||'',l:S.lastKm||'',d:'',z:S.biz}:(S.draft||{});
- W.b=D.b||cars()[0].n;W.m=D.m||'';W.f=D.f||'';W.z=D.z||BIZ[0].n;SKIP=false;EDIT=ed;buildOpts();
- AUTH.cb=function(){if($('wel').style.display=='block'){syncNav();if(ST==2&&AUTH.u)navNext()}};$('wn').value=D.n||'';$('wc').value=D.c||'';$('wl').value=D.l||'';$('wd').value=D.d||'';
+ W.b=D.b||cars()[0].n;W.m=D.m||'';W.f=D.f||'';W.z=D.z||BIZ[0].n;SKIP=false;buildOpts();$('wn').value=D.n||'';$('wc').value=D.c||'';$('wl').value=D.l||'';$('wd').value=D.d||'';
  $('wimg').src=SEDAN;updatePrev();$('wel').style.display='block';go(ed||D.n?1:0)}
 $('wel').addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.opt');if(!b||!b.dataset.g)return;
  var g=b.dataset.g;if(g=='b'){W.b=b.dataset.v;W.m='';W.f=''}else if(g=='m')W.m=b.dataset.v;else if(g=='z')W.z=b.dataset.v;else W.f=b.dataset.v;
  buildOpts();sd()});
 document.querySelectorAll('#wel input').forEach(function(i){i.oninput=sd;i.onchange=sd});
-$('wel').addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-nav],#wgin');if(!b)return;
- if(b.id=='wgin'){gIn('we2');return}
- if(b.dataset.nav=='next')navNext();else navBack()});
+document.querySelectorAll('#wel [data-go]').forEach(function(b){b.onclick=function(){var t=+b.dataset.go;
+ if(ST==1&&t>1&&!V('wn').trim()){$('we1').textContent='اكتب اسمك أول';return}$('we1').textContent='';go(t);sd()}});
 function kmOk(){var c=parseInt(V('wc'),10),l=parseInt(V('wl'),10),er=$('we3');
  if(isNaN(c)||isNaN(l)){er.textContent='اكتب الرقمين، أو اضغط "تخطّي الآن"';return false}
  if(l>c){er.textContent='عداد آخر تبديل لازم يكون أقل من العداد الحالي أو يساويه';return false}
  er.textContent='';return true}
-$('wskip').onclick=function(){$('we3').textContent='';SKIP=true;finishWel()};
-function finishWel(){var c=parseInt(V('wc'),10),l=parseInt(V('wl'),10);
- if(!isNone())SKIP=true;
+$('wnx3').onclick=function(){if(kmOk()){SKIP=false;go(4);sd()}};
+$('wskip').onclick=function(){$('we3').textContent='';SKIP=true;go(4);sd()};
+$('wgo').onclick=function(){var c=parseInt(V('wc'),10),l=parseInt(V('wl'),10);
  if(SKIP||isNaN(c)||isNaN(l)){SKIP=true;c=0;l=0}else if(l>c){go(3);kmOk();return}
  var first=!S.name,d=V('wd'),ds=(!SKIP&&d)?d.replace(/-/g,'/'):'—';
  S.name=V('wn').trim();S.brand=W.b;S.model=W.m;S.fuel=W.f;S.biz=W.z||BIZ[0].n;
@@ -781,10 +757,8 @@ function finishWel(){var c=parseInt(V('wc'),10),l=parseInt(V('wl'),10);
  else{S.cur=c;if(first){S.lastKm=l;S.lastDate=ds;S.log=[{d:ds,km:l,t:'تبديل دهن'}];S.it={};S.dn={}}else if(l!=S.lastKm)setLast(l,ds);S.lastUpd=Date.now()}
  delete S.draft;save();applyProfile();touchStreak();render();$('wel').style.display='none';window.scrollTo(0,0);
  if(first&&!SKIP)dailyPush();
- if(!EDIT&&S.biz&&S.biz!=BIZ[0].n)setTimeout(bizStart,500)}
-function bizStart(){var k=bizK(S.biz);if(!k)return;
- if(k=='buy'){marketSheet();return}
- if(k=='sell'){if(!FB()){marketSheet();return}mkForm();return}
+ if(S.biz&&S.biz!=BIZ[0].n)setTimeout(bizStart,500)};
+function bizStart(){var k=bizK(S.biz);
  if(!authOn()){openS('سجّل محلك 🤝','<div class="card"><b>ممتاز، نريد نضيف محلك</b><div class="sub">خدمة تسجيل المحلات تتفعّل قريباً. تواصل وينا وراح نضيفه.</div></div><div class="acts">'+partner()+'</div>');return}
  authInit();var run=function(){if(!AUTH.u){accountSheet();note('سجّل دخولك بجوجل أول، وبعدها عبّي بيانات محلك.')}
   else if(AUTH.partner||AUTH.admin)dirForm();else preqForm({k:k})};
